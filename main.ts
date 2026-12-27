@@ -64,6 +64,14 @@ if (!CAUSE.includes("Friday's grounds") || !CAUSE.includes("my filter")) {
 if (!LINE.endsWith("swim past the body.")) {
   throw new Error("close must end on swimming past the body");
 }
+// Revision 4: day-pairing guard — Friday and Monday are one
+// mechanism, not two decorations: the grounds need the whole
+// weekend in the filter to become a body, so an edit that moves
+// either day (Sunday's grounds, Tuesday's cup) breaks the joke's
+// arithmetic even if every other guard still passes.
+if (!CAUSE.includes("all weekend") || !CLOSE.includes("Monday")) {
+  throw new Error("Friday grounds need all weekend before Monday's cup");
+}
 const lower = LINE.toLowerCase();
 for (const stock of ["warming up", "need a break", "hate monday", "union", "decaf"]) {
   if (lower.includes(stock)) {
